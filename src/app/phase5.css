@@ -1,0 +1,184 @@
+/* ==========================================================================
+   FitZone Gym — Phase 5 Styles (Spec 3.2 Dashboard polish & Spec 3.9 Settings)
+   Loaded after globals.css, phase3.css and phase4.css in layout.jsx.
+   ========================================================================== */
+
+/* ---------- Dashboard (Spec 3.2): clickable live stat cards ---------- */
+.stat-card--link {
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+  position: relative;
+}
+.stat-card--link:focus-visible {
+  outline: 3px solid rgba(198, 245, 39, 0.65);
+  outline-offset: 2px;
+}
+.stat-card-link-hint {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.stat-card-link-hint .icon { width: 14px; height: 14px; }
+.stat-card--link:hover .stat-card-link-hint { color: var(--text-main); }
+.dashboard-live-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+.dashboard-live-note .pulse-dot { width: 7px; height: 7px; }
+
+/* ---------- Settings (Spec 3.9) ---------- */
+.settings-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.settings-two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.settings-card {
+  padding: 24px;
+}
+.settings-card-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.settings-card-head h3 {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin-bottom: 4px;
+}
+.settings-card-head .muted-text { font-size: 13.5px; }
+.settings-card-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.settings-card-icon .icon { width: 22px; height: 22px; }
+.settings-card-icon--lime { background: var(--accent-soft); color: #557500; }
+.settings-card-icon--dark { background: var(--charcoal-900); color: var(--accent); }
+.settings-card-icon--blue { background: #dbeafe; color: #2563eb; }
+.settings-card-icon--orange { background: var(--orange-bg); color: var(--orange-dot); }
+
+.settings-name-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+.settings-name-field {
+  flex: 1;
+  min-width: 0;
+  margin-bottom: 0 !important;
+}
+.settings-name-action {
+  padding-top: 28px;
+  flex-shrink: 0;
+}
+.settings-name-action .btn { min-height: 46px; }
+.settings-name-field code,
+.settings-note code {
+  background: #f1f4f8;
+  border-radius: 5px;
+  padding: 1px 5px;
+  font-size: 11.5px;
+  color: #374151;
+  word-break: break-word;
+}
+
+.settings-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.settings-pill {
+  background: #f6f8fb;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+.settings-pill--accent {
+  background: var(--accent-soft);
+  border-color: rgba(198, 245, 39, 0.45);
+  color: #3f5700;
+}
+.settings-note {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin-bottom: 18px;
+}
+
+.settings-reset-card {
+  border-color: #fed7aa;
+  background: linear-gradient(0deg, #fffaf5, #fffaf5), var(--bg-card);
+}
+.settings-reset-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.settings-reset-btn {
+  flex-shrink: 0;
+  min-height: 46px;
+  padding: 12px 20px;
+}
+
+/* Inline alerts for import feedback (mirrors phase4 alert-inline pattern) */
+.alert-inline {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+}
+.alert-inline .icon { width: 20px; height: 20px; flex-shrink: 0; }
+.alert-inline-body { flex: 1; min-width: 0; }
+.alert-inline-body strong { display: block; font-size: 13.5px; font-weight: 700; margin-bottom: 2px; }
+.alert-inline-body span { display: block; font-size: 12.5px; line-height: 1.45; word-break: break-word; }
+.alert-inline--danger { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
+.alert-inline--danger > .icon { color: #dc2626; }
+.alert-inline--danger .alert-inline-body strong { color: #991b1b; }
+.alert-inline--danger .alert-inline-body span { color: #b91c1c; }
+.alert-inline--success { background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534; }
+.alert-inline--success > .icon { color: #16a34a; }
+.alert-inline--success .alert-inline-body strong { color: #166534; }
+.alert-inline--success .alert-inline-body span { color: #15803d; }
+
+@media (max-width: 980px) {
+  .settings-two-col { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .settings-card { padding: 18px; }
+  .settings-name-row { flex-direction: column; gap: 12px; }
+  .settings-name-action { width: 100%; padding-top: 0; }
+  .settings-name-action .btn { width: 100%; }
+  .settings-reset-row { flex-direction: column; align-items: stretch; gap: 16px; }
+  .settings-reset-btn { width: 100%; }
+  .stat-card-link-hint { display: none; }
+  .dashboard-live-note { font-size: 12px; }
+}

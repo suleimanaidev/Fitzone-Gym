@@ -1,0 +1,216 @@
+/* ==========================================================================
+   FitZone Gym — Phase 4 Styles (Spec 3.7 Due Fees & Spec 3.8 Attendance)
+   Loaded after globals.css and phase3.css in layout.jsx.
+   ========================================================================== */
+
+/* ---------- Due Fees (3.7) ---------- */
+.due-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.due-summary-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-shadow: var(--shadow-sm);
+}
+.due-summary-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.due-summary-icon .icon { width: 23px; height: 23px; }
+.due-summary-icon--dark { background: var(--charcoal-900); color: var(--accent); }
+.due-summary-icon--red { background: var(--red-bg); color: var(--red-dot); }
+.due-summary-icon--orange { background: var(--orange-bg); color: var(--orange-dot); }
+.due-summary-value { font-size: 26px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
+.due-summary-label { font-size: 13px; font-weight: 500; color: var(--text-muted); margin-top: 4px; }
+
+.due-list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--border);
+}
+.due-list-header h3 { font-size: 17px; font-weight: 700; margin-bottom: 4px; }
+.due-table-wrap { margin: 0; padding: 0 12px; }
+.due-table th { padding-top: 14px; padding-bottom: 14px; }
+.due-pay-btn .icon { width: 16px; height: 16px; }
+.due-mobile-list { display: none; }
+
+/* ---------- Attendance (3.8) ---------- */
+.attendance-search-card { margin-bottom: 20px; }
+.attendance-search-box { max-width: none; }
+.attendance-big-input.input { min-height: 56px; font-size: 16px; padding-left: 46px; }
+
+.alert-inline {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 13px 14px;
+  border-radius: 11px;
+  margin-top: 14px;
+  font-size: 13.5px;
+}
+.alert-inline--info { background: #eff6ff; border: 1px solid #bfdbfe; color: #1d4ed8; }
+.alert-inline--info > .icon { color: #2563eb; margin-top: 1px; }
+.alert-inline-body { flex: 1; min-width: 0; }
+.alert-inline-body strong { display: block; font-size: 14px; font-weight: 700; color: #1e3a8a; }
+.alert-inline-body span { display: block; font-size: 12.5px; color: #2563eb; margin-top: 2px; }
+.alert-inline-close {
+  background: transparent;
+  border: 0;
+  color: #60a5fa;
+  cursor: pointer;
+  padding: 2px;
+  display: flex;
+}
+.alert-inline-close:hover { color: #1e3a8a; }
+.alert-inline-close .icon { width: 15px; height: 15px; }
+
+.expired-warning-banner {
+  margin-top: 16px;
+  background: #fff7ed;
+  border: 1px solid #fdba74;
+  border-left: 5px solid #ea580c;
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+.expired-warning-top { display: flex; align-items: flex-start; gap: 12px; }
+.expired-warning-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: #ffedd5;
+  color: #ea580c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.expired-warning-icon .icon { width: 21px; height: 21px; }
+.expired-warning-top h4 { margin: 0 0 5px; font-size: 15px; font-weight: 700; color: #9a3412; }
+.expired-warning-top p { font-size: 13.5px; color: #7c2d12; line-height: 1.5; }
+.expired-warning-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.attendance-hint-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 22px 10px 6px;
+  color: var(--text-muted);
+  font-size: 13.5px;
+  text-align: center;
+}
+.attendance-hint-state .icon { width: 19px; height: 19px; opacity: 0.75; }
+
+.checkin-results { list-style: none; margin: 14px 0 0; padding: 0; border-top: 1px solid var(--border); }
+.checkin-result-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid #f0f2f6;
+}
+.checkin-result-row:last-child { border-bottom: 0; }
+.checkin-result-right { display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
+.checkin-status-col { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.checkin-days-note { font-size: 12px; color: var(--text-muted); }
+.checked-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--green-bg);
+  color: var(--green-text);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.checked-pill .icon { width: 14px; height: 14px; }
+.checkin-btn { min-width: 112px; }
+
+.today-count-badge {
+  min-width: 34px;
+  height: 34px;
+  padding: 0 11px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 15px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.today-checkins-list { list-style: none; margin: 0; padding: 0; }
+.today-checkin-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #f0f2f6;
+}
+.today-checkin-item:last-child { border-bottom: 0; padding-bottom: 0; }
+.today-checkin-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.today-checkin-name { display: block; font-size: 14.5px; font-weight: 600; color: var(--text-main); }
+.today-checkin-phone { display: block; font-size: 12.5px; color: var(--text-muted); margin-top: 2px; }
+.today-checkin-time {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+.today-checkin-time .icon { width: 16px; height: 16px; color: #6b8e00; }
+
+@media (max-width: 860px) {
+  .due-desktop-table { display: none; }
+  .due-mobile-list { display: flex; flex-direction: column; padding: 4px 16px 12px; }
+  .due-member-card { padding: 16px 0; border-bottom: 1px solid var(--border); }
+  .due-member-card:last-child { border-bottom: 0; }
+  .due-list-header { flex-direction: column; align-items: flex-start; gap: 6px; padding: 14px 16px; }
+}
+
+@media (max-width: 640px) {
+  .due-summary-grid { gap: 10px; }
+  .due-summary-card { flex-direction: column; align-items: flex-start; padding: 14px; gap: 10px; }
+  .due-summary-icon { width: 38px; height: 38px; border-radius: 10px; }
+  .due-summary-icon .icon { width: 19px; height: 19px; }
+  .due-summary-value { font-size: 22px; }
+  .due-summary-label { font-size: 11.5px; }
+
+  .checkin-result-row { flex-direction: column; align-items: stretch; gap: 12px; }
+  .checkin-result-right { justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+  .checkin-status-col { align-items: flex-start; }
+  .checkin-btn { flex: 1; min-height: 42px; }
+
+  .expired-warning-actions { flex-direction: column; align-items: stretch; }
+  .expired-warning-actions .btn { width: 100%; min-height: 44px; }
+
+  .today-checkins-header { flex-direction: row; align-items: center; justify-content: space-between; }
+}

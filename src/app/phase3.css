@@ -1,0 +1,258 @@
+/* ==========================================================================
+   FitZone Gym — Phase 3 Styles (Specs 3.5 Plans, 3.6 Payments & Renewals, 2 Detail)
+   Loaded after globals.css in layout.jsx so Phase 1 & Phase 2 styles stay intact.
+   ========================================================================== */
+/* ==========================================================================
+   PHASE 3 — Plans (3.5), Record Payment & Renew (3.6), Member Detail (2)
+   ========================================================================== */
+
+/* Clickable member name (opens Member Detail) */
+.member-name-btn {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+  border-radius: 8px;
+}
+.member-name-text { transition: color 0.15s ease; }
+.member-name-btn:hover .member-name-text { color: #4b6800; text-decoration: underline; text-underline-offset: 3px; }
+.member-name-btn:focus-visible { outline: 3px solid rgba(198, 245, 39, 0.6); outline-offset: 3px; }
+.member-name-btn .member-card-name,
+.member-name-btn .member-card-phone { display: block; }
+
+.pay-member-btn {
+  background: #f5fadf;
+  border-color: #d7e99b;
+  color: #486400;
+}
+.pay-member-btn:hover { background: #eaf6bd; border-color: #b8d65a; color: #334800; }
+
+/* Plans screen */
+.plans-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 20px;
+}
+.plan-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 26px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+.plan-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.plan-card--highlight {
+  border: 2px solid var(--accent);
+  box-shadow: 0 12px 28px rgba(198, 245, 39, 0.16);
+}
+.plan-card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+.plan-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.plan-icon .icon { width: 23px; height: 23px; }
+.plan-icon--purple { background: #ede9fe; color: #7c3aed; }
+.plan-icon--lime { background: var(--accent); color: var(--accent-ink); }
+.plan-icon--dark { background: var(--charcoal-900); color: var(--accent); }
+.plan-duration-pill {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #f2f4f8;
+  color: var(--text-secondary);
+}
+.plan-name { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 8px; }
+.plan-price-row { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
+.plan-price { font-size: 29px; font-weight: 800; letter-spacing: -0.03em; color: var(--text-main); }
+.plan-price-unit { font-size: 13px; color: var(--text-muted); font-weight: 500; }
+.plan-meta-list {
+  list-style: none;
+  margin: 0 0 24px;
+  padding: 18px 0 0;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+.plan-meta-list li { display: flex; align-items: center; gap: 10px; font-size: 13.5px; color: var(--text-secondary); }
+.plan-meta-list li .icon { width: 17px; height: 17px; color: #6b8e00; }
+.plan-meta-list li strong { color: var(--text-main); font-weight: 600; }
+
+.plans-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: #f4f8e6;
+  border: 1px solid #dceba6;
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+.plans-note .icon { color: #5c7d00; margin-top: 1px; }
+.plans-note strong { color: var(--text-main); }
+
+/* Record Payment & Renew form */
+.payment-member-mini {
+  background: #f7f9fc;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 11px 14px;
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.label-muted { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); font-weight: 700; }
+.payment-member-mini strong { font-size: 15px; }
+.payment-member-mini-phone { font-size: 12.5px; color: var(--text-secondary); }
+
+.payment-amount-date-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.discount-hint { color: #4b6800; font-weight: 600; }
+
+.renewal-preview {
+  background: #f5fbe2;
+  border: 1px solid #d6e99b;
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-top: 4px;
+}
+.renewal-preview--expired { background: #fff7ed; border-color: #fed7aa; }
+.renewal-preview-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.renewal-preview-label { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-secondary); }
+.renewal-preview-dates { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.renewal-preview-dates .icon { color: #6b8e00; flex-shrink: 0; }
+.renewal-preview--expired .renewal-preview-dates .icon { color: #ea580c; }
+.renewal-date-caption { display: block; font-size: 11px; color: var(--text-muted); margin-bottom: 3px; }
+.renewal-preview-dates strong { font-size: 14px; font-weight: 700; color: var(--text-main); }
+.renewal-preview-dates .new-end-highlight { color: #3f5c00; font-size: 14.5px; }
+.renewal-preview--expired .new-end-highlight { color: #9a3412; }
+.renewal-preview-note { margin-top: 10px; font-size: 12px; color: var(--text-secondary); line-height: 1.45; }
+.renewal-select-hint { margin-top: 4px; }
+
+.payment-form-actions { margin-top: 18px; }
+.payment-form-actions--split { display: flex; align-items: center; gap: 10px; }
+.payment-form-actions--split .payment-submit-btn { flex: 1; width: auto; min-height: 48px; padding: 12px 14px; font-size: 14px; }
+.payment-submit-btn { width: 100%; }
+
+/* Member Detail screen */
+.detail-topbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+.detail-profile-card { margin-bottom: 20px; border-top: 4px solid var(--accent); }
+.detail-profile-left { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-bottom: 22px; }
+.detail-avatar {
+  width: 72px;
+  height: 72px;
+  font-size: 24px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: 0 8px 20px rgba(198, 245, 39, 0.28);
+}
+.detail-identity { min-width: 0; }
+.detail-name-row { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 4px; }
+.detail-name-row h1 { font-size: 26px; font-weight: 800; letter-spacing: -0.03em; color: var(--text-main); }
+.detail-phone { color: var(--text-secondary); font-size: 14.5px; font-weight: 500; }
+.detail-days-line { margin-top: 6px; font-size: 13px; font-weight: 600; color: var(--green-text); }
+.detail-days--overdue { color: var(--red-text); }
+.detail-days--soon { color: var(--orange-text); }
+
+.detail-info-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.detail-info-tile {
+  background: #f7f9fc;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.detail-info-tile--accent { background: #f4fad9; border-color: #dceba4; }
+.detail-info-label { font-size: 11.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); }
+.detail-info-tile strong { font-size: 17px; font-weight: 800; color: var(--text-main); letter-spacing: -0.01em; overflow-wrap: anywhere; }
+.detail-info-sub { font-size: 12px; color: var(--text-muted); }
+
+.detail-grid { display: grid; grid-template-columns: minmax(320px, 410px) minmax(0, 1fr); gap: 20px; align-items: start; }
+.detail-payment-card .payment-amount-date-grid { grid-template-columns: 1fr; gap: 0; }
+
+.detail-history-card .card-header { flex-direction: row; align-items: flex-start; justify-content: space-between; }
+.history-count-chip {
+  min-width: 30px;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: #4b6800;
+  font-size: 13px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.history-empty { padding: 28px 12px; }
+.payment-history-list { list-style: none; margin: 0; padding: 0; }
+.payment-history-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid #f0f2f6;
+}
+.payment-history-item:last-child { border-bottom: 0; padding-bottom: 2px; }
+.payment-item-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.payment-item-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  background: var(--accent-soft);
+  color: #4b6800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.payment-item-icon .icon { width: 19px; height: 19px; }
+.payment-item-plan { font-size: 14px; font-weight: 600; color: var(--text-main); display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.payment-item-date { font-size: 12.5px; color: var(--text-muted); margin-top: 3px; }
+.payment-item-amount { font-size: 15px; font-weight: 800; color: var(--text-main); white-space: nowrap; }
+
+@media (max-width: 1100px) {
+  .detail-grid { grid-template-columns: 1fr; }
+  .detail-info-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 1024px) {
+  .plans-grid { grid-template-columns: 1fr; max-width: 560px; }
+}
+
+@media (max-width: 860px) {
+  .detail-avatar { width: 58px; height: 58px; font-size: 20px; }
+  .detail-name-row h1 { font-size: 22px; }
+  .detail-info-tile { padding: 12px; }
+  .detail-info-tile strong { font-size: 15px; }
+  .plan-card { padding: 20px; }
+  .member-card-actions--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .member-card-actions--3 .icon-btn { min-height: 42px; padding: 7px 6px; font-size: 12.5px; gap: 4px; }
+}
+
+@media (max-width: 480px) {
+  .detail-info-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .renewal-preview-dates strong { font-size: 12.5px; }
+  .renewal-preview-dates .new-end-highlight { font-size: 13px; }
+  .payment-form-actions--split { flex-direction: column-reverse; align-items: stretch; }
+}
